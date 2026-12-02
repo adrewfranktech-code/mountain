@@ -1,0 +1,12 @@
+.banner{
+    position:relative;
+    height: vw(830px);
+    max-height: 830px;
+    @include mq(tablet , max) {
+        height:400px;
+    }
+  overflow: hidden;
+    &-bg{
+        @include cover-image;
+    }
+}

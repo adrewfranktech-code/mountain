@@ -1,0 +1,12 @@
+/**
+ * Basic typography style for copy text
+ */
+
+h3 {
+  font: 700 2.4rem/1.2 $f-heading;
+  color: $clr-primary;
+  @include mq(tablet) {
+    font-size: 3.2rem;
+  }
+  text-transform: uppercase;
+}

@@ -1,0 +1,64 @@
+.hamburger{
+    position:relative;
+    border:1px solid black;
+    z-index:50;
+    width:25px;
+    height:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:none;
+    outline:none;
+    background-color:transparent;
+    cursor: pointer;
+    @include mq(tablet , min){
+        display:none;
+    }
+    span{
+        position:relative;
+        width:25px;
+        height:2px;
+        display:block;
+        background:#fff;
+        transition:all 0.3s ease-in-out;
+        .header--sticky &,
+        .header.is-opened &{
+            background-color : $clr-primary;
+        }
+        &::before,
+        &::after{
+            width:100%;
+            height:100%;
+            content:'';
+            position:absolute;
+            left:0px;
+            background: #fff ;
+            display:block;
+            transition:all 0.3s ease-in-out;
+            .header--sticky &,
+            .header.is-opened &{
+                background-color:$clr-primary;
+            }
+
+        }
+        &::before{
+            top:10px;
+        }
+        &::after{
+            bottom:10px;
+        }
+    }
+    @include when-inside('.header.is-opened'){
+        span{
+            background-color:transparent;
+            &::before{
+                top:0px;
+                transform:rotate(45deg);
+            }
+            &::after{
+                bottom:0px;
+                transform:rotate(-45deg);
+            }
+        }
+    }
+}

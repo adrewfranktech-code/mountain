@@ -1,0 +1,23 @@
+.footer {
+  background-color: $clr-primary;
+  padding-block: 10px;
+  text-align: center;
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include mq(tablet, max) {
+      display: inline-block;
+    }
+    * {
+      margin-inline: auto;
+      margin-block: 5px;
+    }
+  }
+  &-copy {
+    color: #63769d;
+    font: 900 1.2rem/2rem $f-text;
+    font-style: italic;
+    text-transform: uppercase;
+  }
+}
